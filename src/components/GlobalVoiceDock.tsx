@@ -7,7 +7,7 @@ import { useSetu } from "@/hooks/useSetu";
 import { useSession } from "@/store/session";
 import { useConversation } from "@/store/conversation";
 import { speak, stopSpeaking } from "@/lib/client";
-import { VOICE_STATE_LABEL } from "@/store/voice";
+import { VOICE_STATE_LABEL, useVoiceStore } from "@/store/voice";
 import { t } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -20,6 +20,7 @@ export function GlobalVoiceDock() {
   const pathname = usePathname();
   const { lang } = useSession();
   const { toggleMic, voiceState, listening, interim, micSupported } = useSetu();
+  const transcript = useVoiceStore((s) => s.transcript);
   const messages = useConversation((s) => s.messages);
   const [open, setOpen] = useState(false);
 
@@ -54,8 +55,15 @@ export function GlobalVoiceDock() {
           {listening && interim && (
             <p className="mt-1 text-sm text-[var(--muted)]">Listening…</p>
           )}
+          {transcript && !listening && (
+            <p className="mt-1 text-sm font-semibold text-[var(--muted)]">
+              You: <span className="font-normal text-[var(--ink)]">&quot;{transcript}&quot;</span>
+            </p>
+          )}
           {lastAssistant && !listening && (
-            <p className="mt-1 line-clamp-4 text-sm">{lastAssistant.text}</p>
+            <p className={cn("mt-1 line-clamp-4 text-sm", transcript && "mt-2 border-t border-black/5 pt-2")}>
+              SETU: {lastAssistant.text}
+            </p>
           )}
           <div className="mt-2 flex gap-1">
             <button

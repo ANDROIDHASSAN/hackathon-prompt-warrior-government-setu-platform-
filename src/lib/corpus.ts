@@ -18,8 +18,16 @@ function loadJsonDir(sub: string): unknown[] {
   const out: unknown[] = [];
   for (const file of readdirSync(dir)) {
     if (!file.endsWith(".json")) continue;
-    const raw = readFileSync(join(dir, file), "utf8");
-    const parsed = JSON.parse(raw);
+    const raw = readFileSync(join(dir, file), "utf8").trim();
+    if (!raw) continue; // skip empty/half-written files rather than throwing
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(raw);
+    } catch (err) {
+      logger.warn("corpus_json_parse_skipped", { file, sub });
+      void err;
+      continue;
+    }
     if (Array.isArray(parsed)) out.push(...parsed);
     else out.push(parsed);
   }
@@ -93,3 +101,8 @@ export function findService(query: string): Service | undefined {
     )
   );
 }
+
+export function invalidateSchemeCache() {
+  schemeCache = null;
+}
+

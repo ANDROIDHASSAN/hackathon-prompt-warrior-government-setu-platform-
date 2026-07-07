@@ -205,7 +205,10 @@ export async function analyzeImage(imageUrl: string): Promise<VisionResult> {
               type: "text",
               text: 'Describe this civic complaint photo. Reply ONLY JSON: {"category":"<one word>","description":"<one sentence>","severity":"low|medium|high|critical"}.',
             },
-            { type: "image", image: new URL(imageUrl) },
+            {
+              type: "image",
+              image: new URL(imageUrl.startsWith("/") ? `http://localhost:3000${imageUrl}` : imageUrl),
+            },
           ],
         },
       ],

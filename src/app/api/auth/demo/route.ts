@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 // Demo sign-in: issues a signed role cookie. Stands in for Auth.js/Google OTP
 // so the officer dashboard's RBAC can be demonstrated end-to-end.
 const DemoInput = z.object({
-  role: z.enum(["citizen", "admin"]),
+  role: z.enum(["citizen", "admin", "super-admin"]),
   name: z.string().max(64).default("Demo User"),
 });
 

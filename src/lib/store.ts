@@ -58,6 +58,12 @@ export interface FileComplaintInput {
   mediaUrl?: string;
   severityFromVision?: string;
   geo?: { lat: number; lng: number };
+  address?: string;
+  nagarSevakName?: string;
+  nagarSevakPhone?: string;
+  nagarSevakMessage?: string;
+  nagarSevakMessageStatus?: "sent" | "failed" | "not_applicable";
+  nagarSevakWard?: string;
 }
 
 export function fileComplaint(input: FileComplaintInput): Complaint {
@@ -71,6 +77,19 @@ export function fileComplaint(input: FileComplaintInput): Complaint {
   const slaDays = slaFor(input.departmentId);
   const createdAt = nowIso();
   const slaDueAt = new Date(Date.now() + slaDays * 86_400_000).toISOString();
+  
+  const timeline: { status: string; note: string; at: string }[] = [
+    { status: "filed", note: "Complaint received by SETU.", at: createdAt }
+  ];
+
+  if (input.nagarSevakMessageStatus === "sent" && input.nagarSevakName) {
+    timeline.push({
+      status: "acknowledged", // or customized status string
+      note: `Alert SMS sent to Nagar Sevak ${input.nagarSevakName} (${input.nagarSevakPhone}) representing ${input.nagarSevakWard || "local ward"}.`,
+      at: createdAt
+    });
+  }
+
   const complaint: Complaint = {
     trackingId,
     userId: input.userId,
@@ -81,12 +100,17 @@ export function fileComplaint(input: FileComplaintInput): Complaint {
     severityFromVision: input.severityFromVision,
     mediaUrl: input.mediaUrl,
     geo: input.geo,
+    address: input.address,
     status: "filed",
     slaDueAt,
-    timeline: [{ status: "filed", note: "Complaint received by SETU.", at: createdAt }],
+    timeline,
     language: input.language,
     createdAt,
     updatedAt: createdAt,
+    nagarSevakName: input.nagarSevakName,
+    nagarSevakPhone: input.nagarSevakPhone,
+    nagarSevakMessage: input.nagarSevakMessage,
+    nagarSevakMessageStatus: input.nagarSevakMessageStatus,
   };
   store.complaints.set(trackingId, complaint);
   return complaint;

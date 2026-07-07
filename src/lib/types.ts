@@ -84,10 +84,15 @@ export interface Complaint {
   severityFromVision?: string;
   mediaUrl?: string;
   geo?: { lat: number; lng: number };
+  address?: string;
   status: ComplaintStatus;
   slaDueAt: string;
   timeline: { status: string; note: string; at: string }[];
   language: string;
   createdAt: string;
   updatedAt: string;
+  nagarSevakName?: string;
+  nagarSevakPhone?: string;
+  nagarSevakMessage?: string;
+  nagarSevakMessageStatus?: "sent" | "failed" | "not_applicable";
 }

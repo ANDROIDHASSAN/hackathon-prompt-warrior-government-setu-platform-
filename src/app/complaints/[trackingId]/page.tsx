@@ -2,7 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Volume2 } from "lucide-react";
+import { Volume2, MapPin, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge, ComplaintTimeline } from "@/components/ComplaintViews";
@@ -60,7 +60,55 @@ export default function ComplaintDetailPage({
           {complaint.department} · Priority {complaint.priority} · Filed{" "}
           {new Date(complaint.createdAt).toLocaleDateString("en-IN")}
         </p>
-        <p className="mt-3">{complaint.rawText}</p>
+        <p className="mt-3 text-slate-800 font-medium">{complaint.rawText}</p>
+
+        {complaint.mediaUrl && (
+          <div className="mt-4">
+            <h4 className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2">Complaint Photo</h4>
+            <a
+              href={complaint.mediaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block overflow-hidden rounded-xl border border-[var(--border)] max-w-sm hover:opacity-95 transition-opacity"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={complaint.mediaUrl}
+                alt="Civic issue photo"
+                className="w-full max-h-[220px] object-cover"
+              />
+            </a>
+          </div>
+        )}
+
+        {complaint.address && (
+          <div className="mt-4 border-t border-[var(--border)] pt-3">
+            <h4 className="text-xs uppercase font-bold text-slate-400 tracking-wider">Physical Address</h4>
+            <p className="text-sm text-slate-700 mt-1 flex items-center gap-1.5 font-sans">
+              <MapPin className="h-4 w-4 text-[var(--saffron)] shrink-0" />
+              {complaint.address}
+            </p>
+          </div>
+        )}
+
+        {complaint.geo && (
+          <div className="mt-4 border-t border-[var(--border)] pt-3">
+            <h4 className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2">Map Coordinates</h4>
+            <p className="text-xs font-mono text-[var(--muted)] flex items-center gap-1">
+              Latitude: {complaint.geo.lat.toFixed(6)}, Longitude: {complaint.geo.lng.toFixed(6)}
+            </p>
+            <div className="mt-2.5 rounded-lg overflow-hidden border border-[var(--border)]">
+              <iframe
+                src={`https://www.openstreetmap.org/export/embed.html?bbox=${complaint.geo.lng - 0.005}%2C${complaint.geo.lat - 0.005}%2C${complaint.geo.lng + 0.005}%2C${complaint.geo.lat + 0.005}&layer=mapnik&marker=${complaint.geo.lat}%2C${complaint.geo.lng}`}
+                width="100%"
+                height="220"
+                className="border-0"
+                title="OpenStreetMap"
+              />
+            </div>
+          </div>
+        )}
+
         <Button
           variant="outline"
           size="md"

@@ -26,7 +26,7 @@ const CARDS = [
 
 export default function HomePage() {
   const router = useRouter();
-  const { lang } = useSession();
+  const { lang, setLang } = useSession();
   const { ask, greetAndListen, toggleMic, voiceState, interim, listening } = useSetu();
 
   function go(text: string) {
@@ -51,12 +51,37 @@ export default function HomePage() {
             {t(lang, "app.tagline")}
           </h1>
 
-          <div className="my-8">
+          <div className="my-8 flex flex-col items-center gap-4">
             <VoiceOrb
               state={voiceState}
               label={listening ? interim || VOICE_STATE_LABEL.listening : undefined}
               onClick={toggleMic}
             />
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="text-xs font-bold text-[var(--saffron-strong)] uppercase tracking-wider">Choose Language / भाषा</span>
+              <div className="flex gap-1 bg-amber-50/40 p-1 rounded-full border border-amber-100/50 shadow-sm">
+                {[
+                  { code: "en", label: "English" },
+                  { code: "hi", label: "हिन्दी" },
+                  { code: "mr", label: "मराठी" }
+                ].map((l) => (
+                  <button
+                    key={l.code}
+                    type="button"
+                    onClick={() => {
+                      setLang(l.code as any);
+                    }}
+                    className={`px-4 py-1 rounded-full text-xs font-bold transition-all ${
+                      lang === l.code
+                        ? "bg-gradient-to-r from-[var(--saffron)] to-orange-500 text-white shadow-sm"
+                        : "text-slate-600 hover:text-slate-950 hover:bg-black/5"
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <Button

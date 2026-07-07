@@ -6,7 +6,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { env } from "./env";
 
-export type Role = "citizen" | "admin";
+export type Role = "citizen" | "admin" | "super-admin";
 export const SESSION_COOKIE = "setu_session";
 
 // A dev fallback keeps local/demo working before AUTH_SECRET is set. In
@@ -61,7 +61,8 @@ export function readSessionFromRequest(req: Request): SessionPayload | null {
 }
 
 export function requireAdmin(req: Request): boolean {
-  return readSessionFromRequest(req)?.role === "admin";
+  const role = readSessionFromRequest(req)?.role;
+  return role === "admin" || role === "super-admin";
 }
 
 export function sessionCookieHeader(token: string): string {

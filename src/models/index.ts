@@ -38,7 +38,7 @@ const UserSchema = new Schema(
       dataProcessing: { type: Boolean, default: false },
       consentedAt: Date,
     },
-    role: { type: String, enum: ["citizen", "admin"], default: "citizen" },
+    role: { type: String, enum: ["citizen", "admin", "super-admin"], default: "citizen" },
   },
   { timestamps: true },
 );
@@ -82,6 +82,7 @@ const ComplaintSchema = new Schema(
     severityFromVision: String,
     mediaUrl: String,
     geo: { lat: Number, lng: Number },
+    address: String,
     status: {
       type: String,
       enum: ["filed", "acknowledged", "in_progress", "resolved", "escalated"],
@@ -91,6 +92,10 @@ const ComplaintSchema = new Schema(
     slaDueAt: Date,
     timeline: [{ status: String, note: String, at: { type: Date, default: Date.now } }],
     language: String,
+    nagarSevakName: String,
+    nagarSevakPhone: String,
+    nagarSevakMessage: String,
+    nagarSevakMessageStatus: String,
   },
   { timestamps: true },
 );

@@ -9,8 +9,11 @@ interface SessionState {
   lang: LangCode;
   profile: UserProfile;
   userId: string;
+  userName?: string;
+  userRole?: string;
   setLang: (lang: LangCode) => void;
   setProfile: (patch: Partial<UserProfile>) => void;
+  setUser: (userId: string, userName?: string, userRole?: string) => void;
   reset: () => void;
 }
 
@@ -23,10 +26,14 @@ export const useSession = create<SessionState>()(
       lang: "en",
       profile: {},
       userId: "guest",
+      userName: undefined,
+      userRole: undefined,
       setLang: (lang) => set({ lang }),
       setProfile: (patch) => set((s) => ({ profile: { ...s.profile, ...patch } })),
-      reset: () => set({ profile: {}, lang: "en" }),
+      setUser: (userId, userName, userRole) => set({ userId, userName, userRole }),
+      reset: () => set({ profile: {}, lang: "en", userId: "guest", userName: undefined, userRole: undefined }),
     }),
     { name: "setu-session" },
   ),
 );
+

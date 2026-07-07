@@ -17,10 +17,12 @@ interface VoiceStore {
   transcript: string;
   lastAnswer: string;
   continuous: boolean;
+  schemesQuery: string;
   setState: (s: VoiceState) => void;
   setTranscript: (t: string) => void;
   setLastAnswer: (a: string) => void;
   toggleContinuous: () => void;
+  setSchemesQuery: (q: string) => void;
 }
 
 export const useVoiceStore = create<VoiceStore>((set) => ({
@@ -28,10 +30,12 @@ export const useVoiceStore = create<VoiceStore>((set) => ({
   transcript: "",
   lastAnswer: "",
   continuous: false,
+  schemesQuery: "",
   setState: (state) => set({ state }),
   setTranscript: (transcript) => set({ transcript }),
   setLastAnswer: (lastAnswer) => set({ lastAnswer }),
   toggleContinuous: () => set((s) => ({ continuous: !s.continuous })),
+  setSchemesQuery: (schemesQuery) => set({ schemesQuery }),
 }));
 
 export const VOICE_STATE_LABEL: Record<VoiceState, string> = {

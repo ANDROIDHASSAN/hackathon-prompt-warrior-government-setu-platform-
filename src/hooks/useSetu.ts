@@ -22,8 +22,7 @@ export function useSetu() {
   const setVoiceState = useVoiceStore((s) => s.setState);
   const setLastAnswer = useVoiceStore((s) => s.setLastAnswer);
   const continuous = useVoiceStore((s) => s.continuous);
-  const { messages, add, lastResult } = useConversation();
-  const turnRef = useRef(0);
+  const { messages, add, lastResult, activeSessionId } = useConversation();
 
   const ask = useCallback(
     async (text: string) => {
@@ -31,13 +30,14 @@ export function useSetu() {
       add({ id: nextId(), role: "user", text });
       setVoiceState("thinking");
       try {
-        turnRef.current += 1;
+        const userMsgCount = messages.filter((m) => m.role === "user").length;
+        const turnIndex = userMsgCount + 1;
         const result = await sendMessage({
           message: text,
           profile,
           userId,
-          conversationId: userId,
-          turnIndex: turnRef.current,
+          conversationId: activeSessionId || userId,
+          turnIndex,
         });
         add({ id: nextId(), role: "assistant", text: result.answer, result });
         setLastAnswer(result.answer);
@@ -54,13 +54,19 @@ export function useSetu() {
       if (continuous) startListening();
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [profile, userId, lang, continuous],
+    [profile, userId, lang, continuous, activeSessionId, messages],
   );
 
   const handleFinal = useCallback(
     (transcript: string) => {
       setVoiceState("transcribing");
+      useVoiceStore.getState().setTranscript(transcript);
       const cmd = routeVoiceCommand(transcript);
+      
+      if (typeof window !== "undefined" && window.location.pathname === "/schemes" && cmd.action === "ask") {
+        useVoiceStore.getState().setSchemesQuery(cmd.text);
+      }
+
       switch (cmd.action) {
         case "stop":
           stopSpeaking();
@@ -109,6 +115,7 @@ export function useSetu() {
 
   const startListening = useCallback(() => {
     stopSpeaking(); // barge-in: stop any current speech before listening
+    useVoiceStore.getState().setTranscript("");
     setVoiceState("listening");
     start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
