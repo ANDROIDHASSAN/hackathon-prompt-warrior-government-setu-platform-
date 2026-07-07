@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, HelpCircle, XCircle, ExternalLink, Volume2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -17,7 +17,6 @@ export default function SchemesPage() {
   const [searched, setSearched] = useState(false);
 
   async function run(q: string) {
-    if (!q.trim()) return;
     setLoading(true);
     setSearched(true);
     try {
@@ -27,9 +26,19 @@ export default function SchemesPage() {
     }
   }
 
+  // Load the full catalogue on first visit (a browsable list view).
+  useEffect(() => {
+    void run("");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className="mx-auto max-w-[720px] px-4 py-6">
       <h1 className="text-2xl font-bold">{t(lang, "schemes.title")}</h1>
+      <p className="mt-1 text-[var(--muted)]">
+        {rows.length > 0 ? `${rows.length} schemes` : "Loading…"} · tap{" "}
+        <span className="font-medium text-[var(--ink)]">Listen</span> on any card to hear it read aloud.
+      </p>
       <form
         className="mt-4 flex gap-2"
         onSubmit={(e) => {
@@ -108,6 +117,15 @@ export default function SchemesPage() {
       </div>
     </div>
   );
+}
+
+/** A spoken summary of a scheme: what it is, who it's for, benefit, how to apply. */
+function summarize(row: SchemeSearchRow): string {
+  const s = row.scheme;
+  const elig = row.eligible
+    ? "Based on your profile, you appear eligible."
+    : row.reasons[0] ?? "Check the eligibility criteria before applying.";
+  return `${s.name}. ${s.summary} Benefit: ${s.benefits} ${elig} To apply, open the official portal from the Apply button, and I can walk you through the documents you'll need.`;
 }
 
 function EligibilityBadge({

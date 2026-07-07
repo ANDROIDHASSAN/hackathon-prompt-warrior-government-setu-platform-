@@ -14,7 +14,7 @@
   --color-saffron: #f97316; /* bright orange — accents, icons, orb (non-text) */
   --color-saffron-strong: #c2410c; /* orange button bg — 5.3:1 with white text */
   --color-ashoka: #123b7a; /* deep gov blue — headers, links, trust */
-  --color-green: #15803d;
+  --color-green: #0a6b31;
   --color-danger: #b42318;
   --color-warn: #8a5a00;
   --color-border: #e2e6ec;
@@ -36,7 +36,7 @@
   --saffron-strong: #c2410c;
   --ashoka: #123b7a;
   --ashoka-soft: #eaf0fa;
-  --green: #15803d;
+  --green: #0a6b31;
   --danger: #b42318;
   --warn: #8a5a00;
   --border: #e2e6ec;
