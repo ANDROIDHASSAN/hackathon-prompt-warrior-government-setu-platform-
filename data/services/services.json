@@ -220,5 +220,25 @@
     ],
     "officialUrl": "https://cpgrams.gov.in",
     "sla": 7
+  },
+  {
+    "serviceId": "aadhaar-card",
+    "name": "Aadhaar Card",
+    "department": "UIDAI",
+    "documentsRequired": [
+      { "name": "Proof of Identity (e.g., PAN card, Passport, Voter ID)", "viaDigiLocker": true },
+      { "name": "Proof of Address (e.g., Electricity bill, Water bill, Bank statement)", "viaDigiLocker": true },
+      { "name": "Proof of Date of Birth (e.g., Birth Certificate)", "viaDigiLocker": true }
+    ],
+    "steps": [
+      "Locate an Aadhaar Enrolment Centre near you",
+      "Fill the Aadhaar Enrolment Form",
+      "Submit the form along with identity, address, and age proofs",
+      "Provide your biometrics (fingerprints, iris scans, and photograph)",
+      "Collect the acknowledgment slip containing your 14-digit Enrolment ID",
+      "Download e-Aadhaar online or receive the physical card by post"
+    ],
+    "officialUrl": "https://uidai.gov.in",
+    "sla": 90
   }
 ]

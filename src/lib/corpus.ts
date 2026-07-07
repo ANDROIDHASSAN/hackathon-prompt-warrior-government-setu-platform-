@@ -76,7 +76,11 @@ export function getServiceById(id: string): Service | undefined {
 
 /** Fuzzy service lookup by name/id for the Document agent. */
 export function findService(query: string): Service | undefined {
-  const q = query.toLowerCase();
+  let q = query.toLowerCase();
+  // Normalize spelling of Aadhaar
+  if (q.includes("adhar")) {
+    q = q.replace(/adhar/g, "aadhaar");
+  }
   const services = getServices();
   return (
     services.find((s) => q.includes(s.serviceId.replace(/-/g, " "))) ??

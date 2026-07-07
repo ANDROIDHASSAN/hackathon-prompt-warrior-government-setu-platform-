@@ -17,23 +17,7 @@
     "sourceUrl": "https://pmay-urban.gov.in/",
     "lang": "en"
   },
-  {
-    "schemeId": "pm-awas-yojana-gramin",
-    "name": "Pradhan Mantri Awas Yojana (Gramin)",
-    "ministry": "Ministry of Rural Development",
-    "level": "central",
-    "state": null,
-    "category": "Housing",
-    "summary": "Provides financial help to rural poor families living in kutcha houses to build a permanent pucca house with basic amenities.",
-    "benefits": "Assistance of Rs 1.20 lakh in plain areas and Rs 1.30 lakh in hilly and difficult areas for house construction, plus support for toilets and cooking gas.",
-    "eligibility": {
-      "categories": ["general", "obc", "sc", "st", "ews"]
-    },
-    "documentsRequired": ["Aadhaar card", "Job card (MGNREGA)", "Bank account details", "SECC household data"],
-    "applyUrl": "https://pmayg.nic.in/",
-    "sourceUrl": "https://pmayg.nic.in/",
-    "lang": "en"
-  },
+
   {
     "schemeId": "ayushman-bharat-pmjay",
     "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (PM-JAY)",

@@ -103,6 +103,7 @@ export function useSetu() {
   const { supported, listening, interim, start, stop } = useVoice({
     lang,
     onFinal: handleFinal,
+    onSilence: () => setVoiceState("idle"),
     onError: (kind) => setVoiceState(kind === "mic" ? "error-mic" : "error-network"),
   });
 

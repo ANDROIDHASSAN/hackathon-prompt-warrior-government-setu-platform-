@@ -13,6 +13,13 @@ describe("Supervisor orchestration (deterministic TEST_MODE)", () => {
     expect(r.citations.length).toBeGreaterThan(0);
   });
 
+  it("routes an Aadhaar card question (spelled adhar) to the Document agent and finds the service", async () => {
+    const r = await runSupervisor({ message: "i need adhar card" });
+    expect(AgentResultSchema.safeParse(r).success).toBe(true);
+    expect(r.agent).toBe("document");
+    expect(r.citations[0]?.sourceId).toBe("aadhaar-card");
+  });
+
   it("routes a scheme question to Yojana and recommends grounded schemes", async () => {
     const r = await runSupervisor({
       message: "I need a scheme to build a house",

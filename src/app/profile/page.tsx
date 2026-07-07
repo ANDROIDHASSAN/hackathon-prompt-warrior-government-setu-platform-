@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useSession } from "@/store/session";
-import { useVoice } from "@/hooks/useVoice";
 import { t } from "@/lib/i18n";
 import type { UserProfile } from "@/lib/types";
 
@@ -14,34 +12,9 @@ const STATES = [
   "West Bengal", "Gujarat", "Rajasthan", "Madhya Pradesh", "Kerala", "Punjab",
 ];
 
-/** Best-effort extraction from one spoken sentence (guided voice fill essence). */
-function parseSpokenProfile(text: string): Partial<UserProfile> {
-  const out: Partial<UserProfile> = {};
-  const age = text.match(/\b(\d{1,3})\s*(years|saal|साल|year old)?\b/);
-  if (age && Number(age[1]) > 0 && Number(age[1]) < 120) out.age = Number(age[1]);
-  const income = text.match(/\b(\d[\d,]{3,})\s*(rupees|rs|₹|income)?/i);
-  if (income) out.annualIncome = Number(income[1]!.replace(/,/g, ""));
-  if (/\b(farmer|kisan|किसान|खेती)\b/i.test(text)) out.occupation = "farmer";
-  else if (/\b(student|chhatra|छात्र|padhai)\b/i.test(text)) out.occupation = "student";
-  else if (/\b(worker|mazdoor|मजदूर|labour)\b/i.test(text)) out.occupation = "unorganized worker";
-  if (/\b(female|woman|mahila|महिला|aurat|ladki)\b/i.test(text)) out.gender = "female";
-  else if (/\b(male|man|purush|पुरुष|aadmi)\b/i.test(text)) out.gender = "male";
-  const state = STATES.find((s) => text.toLowerCase().includes(s.toLowerCase()));
-  if (state) out.state = state;
-  return out;
-}
-
 export default function ProfilePage() {
   const { lang, profile, setProfile } = useSession();
   const [saved, setSaved] = useState(false);
-
-  const { supported, listening, start } = useVoice({
-    lang,
-    onFinal: (text) => {
-      const parsed = parseSpokenProfile(text);
-      if (Object.keys(parsed).length) setProfile(parsed);
-    },
-  });
 
   function update<K extends keyof UserProfile>(key: K, value: UserProfile[K]) {
     setProfile({ [key]: value } as Partial<UserProfile>);
@@ -53,18 +26,6 @@ export default function ProfilePage() {
       <h1 className="text-2xl font-bold">{t(lang, "profile.title")}</h1>
       <p className="mt-2 text-[var(--muted)]">{t(lang, "profile.hint")}</p>
 
-      {supported && (
-        <Button
-          variant="secondary"
-          size="lg"
-          className="mt-4 w-full"
-          onClick={start}
-          aria-pressed={listening}
-        >
-          <Mic className="h-5 w-5" aria-hidden />
-          {listening ? t(lang, "home.listening") : "Fill by voice"}
-        </Button>
-      )}
 
       <Card className="mt-5 space-y-4">
         <Field label={t(lang, "profile.age")}>

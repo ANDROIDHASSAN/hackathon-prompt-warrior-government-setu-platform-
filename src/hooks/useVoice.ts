@@ -14,6 +14,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 export interface UseVoiceOptions {
   lang: string;
   onFinal: (transcript: string) => void;
+  onSilence?: () => void;
   onError?: (kind: "mic" | "network") => void;
 }
 
@@ -22,7 +23,7 @@ const MAX_MS = 13000; // hard cap on a single utterance
 const NO_SPEECH_MS = 6000; // give up if nothing is said
 const SPEECH_THRESHOLD = 0.012; // normalized RMS considered "speech"
 
-export function useVoice({ lang, onFinal, onError }: UseVoiceOptions) {
+export function useVoice({ lang, onFinal, onSilence, onError }: UseVoiceOptions) {
   const [supported, setSupported] = useState(true);
   const [listening, setListening] = useState(false);
   const [interim, setInterim] = useState("");
@@ -95,6 +96,7 @@ export function useVoice({ lang, onFinal, onError }: UseVoiceOptions) {
       if (blob.size < 1200) {
         // effectively silence — don't burn a transcription call
         setListening(false);
+        onSilence?.();
         return;
       }
       try {
@@ -105,7 +107,11 @@ export function useVoice({ lang, onFinal, onError }: UseVoiceOptions) {
         const data = (await res.json()) as { text: string };
         const text = (data.text ?? "").trim();
         setListening(false);
-        if (text) onFinal(text);
+        if (text) {
+          onFinal(text);
+        } else {
+          onSilence?.();
+        }
       } catch {
         setListening(false);
         onError?.("network");

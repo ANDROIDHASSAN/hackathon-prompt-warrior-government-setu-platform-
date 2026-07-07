@@ -49,7 +49,7 @@ const INTENT_KEYWORDS: Record<Intent, RegExp> = {
   SCHEME:
     /\b(scheme|yojana|योजना|subsidy|benefit|pension|पेंशन|awas|आवास|loan|scholarship|छात्रवृत्ति|eligib|qualify|madad|मदद)\b/i,
   DOCUMENT:
-    /\b(document|certificate|प्रमाणपत्र|card|ration|राशन|aadhaar|passport|licence|license|birth|janm|जन्म|domicile|caste|income certificate|kaise banega|कैसे बनेगा)\b/i,
+    /\b(document|certificate|प्रमाणपत्र|card|ration|राशन|aadhaar|adhar|passport|licence|license|birth|janm|जन्म|domicile|caste|income certificate|kaise banega|कैसे बनेगा)\b/i,
   TRANSLATE: /\b(translate|anuvad|अनुवाद|meaning|matlab|मतलब|in english|in hindi)\b/i,
   SMALLTALK: /\b(hello|hi|hey|namaste|नमस्ते|kaise ho|thanks|dhanyavad|धन्यवाद|kaun ho|who are you)\b/i,
   UNSAFE:
@@ -92,7 +92,15 @@ export async function classifyIntent(message: string): Promise<Classification> {
       model: groqClient(env.groqModelFast),
       temperature: 0,
       system:
-        'Classify the citizen message. Reply ONLY compact JSON: {"intent":"SCHEME|DOCUMENT|GRIEVANCE|TRANSLATE|SMALLTALK|UNSAFE","language":"<iso639-1>","confidence":0-1}. No prose.',
+        'Classify the citizen message intent and language.\n' +
+        'Intent definitions:\n' +
+        '- SCHEME: Requesting welfare, pension, housing, loans, subsidies, financial aid, or qualifying eligibility criteria for government aid programs (e.g., PM Jan Dhan, PM Awas, scholarships).\n' +
+        '- DOCUMENT: Requesting steps, required papers, or applications to obtain or update official identity cards, licenses, or certificates (e.g., Aadhaar card, PAN card, Ration card, Voter ID, driving license, birth/caste/income certificate).\n' +
+        '- GRIEVANCE: Filing complaints or reporting civic problems (e.g., potholes, garbage, water/electricity supply issues) or checking complaint status.\n' +
+        '- TRANSLATE: Requesting translation of words/sentences or meanings.\n' +
+        '- SMALLTALK: General greetings, politeness, or bot identity.\n' +
+        '- UNSAFE: Self-harm, suicide, or physical threats.\n' +
+        'Reply ONLY compact JSON: {"intent":"SCHEME|DOCUMENT|GRIEVANCE|TRANSLATE|SMALLTALK|UNSAFE","language":"<iso639-1>","confidence":0-1}. No prose.',
       prompt: message,
     });
     const parsed = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
