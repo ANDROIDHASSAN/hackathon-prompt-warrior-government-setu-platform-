@@ -33,6 +33,11 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Next 15.5.x's parallel static-generation worker crashes silently on
+  // memory-constrained CI builders (e.g. Vercel's 2-core machine), aborting the
+  // build during "Generating static pages" with no error. Generating pages in a
+  // single process is reliable and fast enough for this app's page count.
+  experimental: { workerThreads: false, cpus: 1 },
   eslint: {
     // Lint is run explicitly in CI via `npm run lint`; do not fail production builds on it.
     ignoreDuringBuilds: true,
