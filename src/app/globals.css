@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SETU design system — "Digital India" government theme.
+   White primary surface, saffron/orange secondary, deep gov-blue structure.
+   LIGHT ONLY (locked) so it renders as a trustworthy government portal on any
+   device, regardless of the OS/browser dark setting. WCAG 2.2 AA throughout.
+   ========================================================================== */
+@theme {
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-ink: #0f1b2d;
+  --color-muted: #51607a;
+  --color-saffron: #f97316; /* bright orange — accents, icons, orb (non-text) */
+  --color-saffron-strong: #c2410c; /* orange button bg — 5.3:1 with white text */
+  --color-ashoka: #123b7a; /* deep gov blue — headers, links, trust */
+  --color-green: #15803d;
+  --color-danger: #b42318;
+  --color-warn: #8a5a00;
+  --color-border: #e2e6ec;
+
+  --font-sans: "Mukta", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #0f1b2d;
+  --muted: #51607a;
+  --saffron: #f97316;
+  --saffron-strong: #c2410c;
+  --ashoka: #123b7a;
+  --ashoka-soft: #eaf0fa;
+  --green: #15803d;
+  --danger: #b42318;
+  --warn: #8a5a00;
+  --border: #e2e6ec;
+  --shadow: 0 1px 2px rgba(15, 27, 45, 0.06), 0 4px 16px rgba(15, 27, 45, 0.05);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Government tricolor top strip. */
+.tricolor {
+  height: 4px;
+  background: linear-gradient(
+    to right,
+    #ff9933 0 33.3%,
+    #ffffff 33.3% 66.6%,
+    #138808 66.6% 100%
+  );
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid var(--ashoka);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+@keyframes orb-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+@keyframes orb-ripple {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+@keyframes orb-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+.animate-breathe {
+  animation: orb-breathe 3.4s ease-in-out infinite;
+}
+.animate-orb-pulse {
+  animation: orb-pulse 1s ease-in-out infinite;
+}

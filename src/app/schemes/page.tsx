@@ -1,0 +1,139 @@
+"use client";
+
+import { useState } from "react";
+import { CheckCircle2, HelpCircle, XCircle, ExternalLink, Volume2, Send } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { searchSchemes, speak, stopSpeaking, type SchemeSearchRow } from "@/lib/client";
+import { useSession } from "@/store/session";
+import { t } from "@/lib/i18n";
+
+export default function SchemesPage() {
+  const { lang, profile } = useSession();
+  const [query, setQuery] = useState("");
+  const [rows, setRows] = useState<SchemeSearchRow[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [searched, setSearched] = useState(false);
+
+  async function run(q: string) {
+    if (!q.trim()) return;
+    setLoading(true);
+    setSearched(true);
+    try {
+      setRows(await searchSchemes(q, profile));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="mx-auto max-w-[720px] px-4 py-6">
+      <h1 className="text-2xl font-bold">{t(lang, "schemes.title")}</h1>
+      <form
+        className="mt-4 flex gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void run(query);
+        }}
+      >
+        <label className="flex-1">
+          <span className="sr-only">Search schemes</span>
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="e.g. housing, farmer support, girl child savings"
+            className="min-h-[48px] w-full rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 text-lg"
+            data-testid="scheme-search"
+          />
+        </label>
+        <Button type="submit" size="md" disabled={loading}>
+          {loading ? "…" : "Search"}
+        </Button>
+      </form>
+
+      <div className="mt-6 space-y-4">
+        {searched && !loading && rows.length === 0 && (
+          <p className="text-[var(--muted)]">No schemes matched. Try another word.</p>
+        )}
+        {rows.map((row) => (
+          <Card key={row.scheme.schemeId}>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <h2 className="text-xl font-semibold">{row.scheme.name}</h2>
+              <EligibilityBadge
+                eligible={row.eligible}
+                unknown={row.unknowns.length > 0}
+                lang={lang}
+              />
+            </div>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              {row.scheme.ministry} · {row.scheme.category} ·{" "}
+              {row.scheme.level === "central" ? "Central" : row.scheme.state}
+            </p>
+            <p className="mt-2">{row.scheme.summary}</p>
+            <p className="mt-2 text-sm">
+              <span className="font-medium">Benefit:</span> {row.scheme.benefits}
+            </p>
+            {row.reasons[0] && (
+              <p className="mt-2 text-sm text-[var(--muted)]">{row.reasons[0]}</p>
+            )}
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <Button
+                variant="outline"
+                size="md"
+                onClick={() => {
+                  stopSpeaking();
+                  void speak(summarize(row), lang);
+                }}
+                aria-label={`Listen to a summary of ${row.scheme.name}`}
+              >
+                <Volume2 className="h-4 w-4" aria-hidden /> Listen
+              </Button>
+              <Button asChild size="md">
+                <a href={row.scheme.applyUrl} target="_blank" rel="noopener noreferrer">
+                  <Send className="h-4 w-4" aria-hidden /> Apply with SETU
+                </a>
+              </Button>
+              <a
+                href={row.scheme.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ml-auto inline-flex items-center gap-1 text-sm text-[var(--muted)] underline"
+              >
+                {t(lang, "schemes.source")} <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            </div>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function EligibilityBadge({
+  eligible,
+  unknown,
+  lang,
+}: {
+  eligible: boolean;
+  unknown: boolean;
+  lang: import("@/lib/i18n").LangCode;
+}) {
+  if (eligible && !unknown)
+    return (
+      <Badge tone="green">
+        <CheckCircle2 className="h-4 w-4" aria-hidden /> {t(lang, "schemes.eligible")}
+      </Badge>
+    );
+  if (eligible && unknown)
+    return (
+      <Badge tone="warn">
+        <HelpCircle className="h-4 w-4" aria-hidden /> {t(lang, "schemes.check")}
+      </Badge>
+    );
+  return (
+    <Badge tone="danger">
+      <XCircle className="h-4 w-4" aria-hidden /> {t(lang, "schemes.notEligible")}
+    </Badge>
+  );
+}

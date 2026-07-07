@@ -1,0 +1,224 @@
+[
+  {
+    "serviceId": "birth-certificate",
+    "name": "Birth Certificate",
+    "department": "Revenue & Registration",
+    "documentsRequired": [
+      { "name": "Hospital birth record / discharge summary", "viaDigiLocker": false },
+      { "name": "Parents' Aadhaar card", "viaDigiLocker": true },
+      { "name": "Parents' marriage certificate", "viaDigiLocker": true },
+      { "name": "Address proof", "viaDigiLocker": true }
+    ],
+    "steps": [
+      "Register the birth at the local municipal office within 21 days",
+      "Submit the hospital record and parents' identity proof",
+      "Verification by the registrar",
+      "Collect the certificate or download from the state portal"
+    ],
+    "officialUrl": "https://crsorgi.gov.in",
+    "sla": 15
+  },
+  {
+    "serviceId": "death-certificate",
+    "name": "Death Certificate",
+    "department": "Revenue & Registration",
+    "documentsRequired": [
+      { "name": "Medical certificate of cause of death", "viaDigiLocker": false },
+      { "name": "Deceased's Aadhaar card", "viaDigiLocker": true },
+      { "name": "Applicant's identity proof", "viaDigiLocker": true }
+    ],
+    "steps": [
+      "Report the death to the local registrar within 21 days",
+      "Submit the medical certificate and identity proofs",
+      "Registrar verification",
+      "Collect or download the certificate"
+    ],
+    "officialUrl": "https://crsorgi.gov.in",
+    "sla": 15
+  },
+  {
+    "serviceId": "ration-card",
+    "name": "Ration Card",
+    "department": "Food & Civil Supplies",
+    "documentsRequired": [
+      { "name": "Aadhaar card of all family members", "viaDigiLocker": true },
+      { "name": "Proof of residence", "viaDigiLocker": true },
+      { "name": "Income certificate", "viaDigiLocker": true },
+      { "name": "Passport-size photographs", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Apply online on the state PDS portal or at the ration office",
+      "Upload identity, address and income proof",
+      "Field verification by the inspector",
+      "Card issued and linked to a fair price shop"
+    ],
+    "officialUrl": "https://nfsa.gov.in",
+    "sla": 30
+  },
+  {
+    "serviceId": "income-certificate",
+    "name": "Income Certificate",
+    "department": "Revenue",
+    "documentsRequired": [
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Salary slip / income proof", "viaDigiLocker": false },
+      { "name": "Ration card", "viaDigiLocker": true },
+      { "name": "Self-declaration of income", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Apply on the state e-district portal",
+      "Attach income and identity proof",
+      "Tehsildar verification",
+      "Download the digitally signed certificate"
+    ],
+    "officialUrl": "https://edistrict.gov.in",
+    "sla": 21
+  },
+  {
+    "serviceId": "caste-certificate",
+    "name": "Caste Certificate",
+    "department": "Revenue",
+    "documentsRequired": [
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Proof of caste (family record / old certificate)", "viaDigiLocker": false },
+      { "name": "Residence proof", "viaDigiLocker": true },
+      { "name": "Self-declaration", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Apply on the state e-district portal",
+      "Submit caste and residence proof",
+      "Verification by revenue officer",
+      "Download the digitally signed certificate"
+    ],
+    "officialUrl": "https://edistrict.gov.in",
+    "sla": 21
+  },
+  {
+    "serviceId": "domicile-certificate",
+    "name": "Domicile / Residence Certificate",
+    "department": "Revenue",
+    "documentsRequired": [
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Proof of continuous residence", "viaDigiLocker": true },
+      { "name": "School leaving certificate", "viaDigiLocker": true }
+    ],
+    "steps": [
+      "Apply on the state e-district portal",
+      "Attach residence and identity proof",
+      "Verification by the local authority",
+      "Download the certificate"
+    ],
+    "officialUrl": "https://edistrict.gov.in",
+    "sla": 21
+  },
+  {
+    "serviceId": "driving-licence",
+    "name": "Driving Licence",
+    "department": "Transport (RTO)",
+    "documentsRequired": [
+      { "name": "Learner's licence", "viaDigiLocker": true },
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Age proof", "viaDigiLocker": true },
+      { "name": "Passport-size photographs", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Apply on the Parivahan Sarathi portal",
+      "Book and pass the driving test slot",
+      "Biometric and document verification at the RTO",
+      "Licence dispatched by post / DigiLocker"
+    ],
+    "officialUrl": "https://sarathi.parivahan.gov.in",
+    "sla": 30
+  },
+  {
+    "serviceId": "voter-id",
+    "name": "Voter ID (EPIC)",
+    "department": "Election Commission",
+    "documentsRequired": [
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Age proof", "viaDigiLocker": true },
+      { "name": "Address proof", "viaDigiLocker": true },
+      { "name": "Passport-size photograph", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Fill Form 6 on the Voter Services portal",
+      "Upload identity and address proof",
+      "Booth Level Officer verification",
+      "EPIC issued and downloadable"
+    ],
+    "officialUrl": "https://voters.eci.gov.in",
+    "sla": 30
+  },
+  {
+    "serviceId": "pan-card",
+    "name": "PAN Card",
+    "department": "Income Tax Department",
+    "documentsRequired": [
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Proof of date of birth", "viaDigiLocker": true },
+      { "name": "Passport-size photograph", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Apply on the NSDL / e-Filing portal",
+      "Complete Aadhaar-based e-KYC",
+      "Pay the processing fee",
+      "e-PAN issued instantly; physical card by post"
+    ],
+    "officialUrl": "https://www.incometax.gov.in",
+    "sla": 15
+  },
+  {
+    "serviceId": "water-connection",
+    "name": "New Water Connection",
+    "department": "Water Supply",
+    "documentsRequired": [
+      { "name": "Property ownership document", "viaDigiLocker": false },
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Latest property tax receipt", "viaDigiLocker": false }
+    ],
+    "steps": [
+      "Apply at the municipal water board portal",
+      "Submit ownership and identity proof",
+      "Site inspection and fee payment",
+      "Connection installed"
+    ],
+    "officialUrl": "https://cpgrams.gov.in",
+    "sla": 30
+  },
+  {
+    "serviceId": "electricity-connection",
+    "name": "New Electricity Connection",
+    "department": "Electricity",
+    "documentsRequired": [
+      { "name": "Property ownership / rent agreement", "viaDigiLocker": false },
+      { "name": "Aadhaar card", "viaDigiLocker": true },
+      { "name": "Identity proof", "viaDigiLocker": true }
+    ],
+    "steps": [
+      "Apply on the state DISCOM portal",
+      "Submit ownership and identity proof",
+      "Load assessment and inspection",
+      "Meter installed after fee payment"
+    ],
+    "officialUrl": "https://cpgrams.gov.in",
+    "sla": 15
+  },
+  {
+    "serviceId": "property-tax",
+    "name": "Property Tax Payment / Assessment",
+    "department": "Municipal Corporation",
+    "documentsRequired": [
+      { "name": "Property ID / previous receipt", "viaDigiLocker": false },
+      { "name": "Ownership document", "viaDigiLocker": false },
+      { "name": "Aadhaar card", "viaDigiLocker": true }
+    ],
+    "steps": [
+      "Search the property on the municipal portal",
+      "Verify the assessed value",
+      "Pay online and download the receipt",
+      "Raise an objection if the assessment is wrong"
+    ],
+    "officialUrl": "https://cpgrams.gov.in",
+    "sla": 7
+  }
+]
